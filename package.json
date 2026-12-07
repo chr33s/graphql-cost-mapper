@@ -1,0 +1,64 @@
+{
+  "name": "@chr33s/graphql-cost-mapper",
+  "version": "0.1.0",
+  "description": "Finds Shopify GraphQL documents in TypeScript and .graphql files and checks their estimated cost against each API's limit",
+  "keywords": [
+    "graphql",
+    "lint",
+    "query-cost",
+    "shopify"
+  ],
+  "license": "MIT",
+  "author": "chris",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chr33s/graphql-cost-mapper.git"
+  },
+  "bin": {
+    "graphql-cost-mapper": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "source": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "check": "oxfmt --check . && oxlint . && tsc --noEmit && vitest run",
+    "format": "oxfmt .",
+    "lint": "oxlint .",
+    "prepack": "npm run build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "coverage": "vitest run --coverage --coverage.include='src/**'"
+  },
+  "dependencies": {
+    "graphql": "^17.1.0",
+    "oxc-parser": "^0.161.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "allowScripts": {
+    "fsevents@2.3.3": true
+  }
+}
