@@ -1,6 +1,6 @@
 {
   "name": "@chr33s/graphql-cost-mapper",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Finds Shopify GraphQL documents in TypeScript and .graphql files and checks their estimated cost against each API's limit",
   "keywords": [
     "graphql",
